@@ -129,9 +129,21 @@
       var currentCaptcha = null;
       function loadCaptcha() {
         var box = document.getElementById('captchaBox');
-        currentCaptcha = makeCaptcha();
-        document.getElementById('captchaId').value = currentCaptcha.id;
-        box.innerHTML = currentCaptcha.svg;
+        box.innerHTML = '<span style="color:#7a8e90;font-size:0.82rem;">Loading...</span>';
+        fetch((window.WML_API_BASE||'') + '/api/v1/captcha/challenge', { cache: 'no-store' })
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            if (d && d.success && d.captcha) {
+              currentCaptcha = { id: d.captcha.id, answer: null, server: true };
+              document.getElementById('captchaId').value = d.captcha.id;
+              box.innerHTML = d.captcha.svg;
+            } else { throw new Error('no'); }
+          })
+          .catch(function(){
+            currentCaptcha = makeCaptcha();
+            document.getElementById('captchaId').value = currentCaptcha.id;
+            box.innerHTML = currentCaptcha.svg;
+          });
       }      document.getElementById('refreshCaptcha').addEventListener('click', loadCaptcha);
       loadCaptcha();
 
