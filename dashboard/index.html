@@ -93,7 +93,7 @@
       <div class="stat">
         <div class="stat-label">API keys</div>
         <div class="stat-value" id="statKeys">0</div>
-        <div class="stat-note">Active private keys for the location API.</div>
+        <div class="stat-note">Active private keys. <span id="usageNote"></span></div>
       </div>
     </div>
 
@@ -101,7 +101,7 @@
       <div class="panel-head">
         <div>
           <h2>Referral link</h2>
-          <p class="sub">Share your link. When someone signs up, you get <strong>100 credits</strong> and they get a <strong>50 credit</strong> welcome bonus.</p>
+          <p class="sub">Share your link. When someone signs up, you get <strong>500 credits</strong> and they get a <strong>250 credit</strong> welcome bonus. Referrals boost your credits/limits.</p>
         </div>
       </div>
       <div class="ref-box">
@@ -175,6 +175,7 @@
           document.getElementById('userEmail').textContent = u.email;
           document.getElementById('statCredits').textContent = u.credits || 0;
           document.getElementById('statReferrals').textContent = u.referral_count || 0;
+          document.getElementById('usageNote').textContent = (u.total_used || 0) + ' used total';
         });
       }
 
