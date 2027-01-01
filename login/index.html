@@ -184,7 +184,7 @@
           document.getElementById('captchaAnswer').value = '';
           loadCaptcha();
         })
-        .catch(function(){ showMsg('Could not reach the account service. Please try again.'); })
+        .catch(function(err){ showMsg('Could not reach the account service. ' + (err && err.message ? err.message : 'Please try again.')); })
         .finally(function(){ btn.disabled = false; btn.textContent = 'Log in'; });
       });
     })();
