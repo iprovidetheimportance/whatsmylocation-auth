@@ -4,95 +4,122 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign up — What's My Location</title>
-  <meta name="description" content="Create a What's My Location account to get API keys and earn referral rewards.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%230f172a%27/%3E%3Cpath d=%27M16 29s-8-8.5-8-14a8 8 0 1 1 16 0c0 5.5-8 14-8 14z%27 fill=%27%23fff%27 fill-opacity=%27.28%27 stroke=%27%23fff%27 stroke-width=%271.5%27/%3E%3Ccircle cx=%2716%27 cy=%2713%27 r=%275%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272%27/%3E%3Ccircle cx=%2716%27 cy=%2713%27 r=%272.2%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+  <meta name="description" content="Create a What's My Location account for 2,500 free credits, private API keys, and referral rewards.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f172a'/%3E%3Cpath d='M16 29s-8-8.5-8-14a8 8 0 1 1 16 0c0 5.5-8 14-8 14z' fill='%23fff' fill-opacity='.28' stroke='%23fff' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='13' r='5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='13' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root{--ink:#0f172a;--muted:hsl(215,25%,32%);--line:#e6e8ec;--paper:#fbfbfa;}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-    .bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 80% 0%, #e8eef6 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 10% 80%, #eef2ea 0%, transparent 70%), #fbfbfa;}
-    .wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 32px 64px}
-    .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:24px 0;margin-bottom:18px}
-    .brand{display:inline-flex;align-items:flex-start;gap:2px;text-decoration:none;color:var(--ink);font-family:'Instrument Serif',serif;font-size:30px;line-height:1;letter-spacing:-0.02em;justify-self:start}
-    .brand sup{font-family:'Inter',sans-serif;font-size:10px;font-weight:500;margin-top:6px;margin-left:4px;color:#64748b}
-    .nav-links{display:flex;gap:40px;justify-content:center;align-items:center}
-    .nav-links a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;opacity:.78;transition:opacity .2s}
-    .nav-links a:hover{opacity:1}
-    .nav-right{display:flex;justify-content:flex-end}
-    .pill{display:inline-flex;align-items:center;justify-content:center;border-radius:9999px;background:#000;color:#fff;text-decoration:none;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;padding:10px 24px;border:1px solid #000;cursor:pointer;transition:transform .2s ease,opacity .2s ease;white-space:nowrap}
-    .pill:hover{transform:scale(1.03)}
-    .pill.outline{background:transparent;color:var(--ink);border-color:#d6dbe3}
-    .pill.outline:hover{background:#fff;transform:none}
-    .pill.full{width:100%;padding:16px 24px;font-size:15px}
-    .pill:disabled{opacity:.65;cursor:wait;transform:none}
-    .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:40px;align-items:start;padding-top:18px}
-    .eyebrow{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 16px}
-    h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:80px;line-height:0.95;letter-spacing:-2.46px;margin:0 0 20px;color:var(--ink)}
-    h1 em{font-style:italic}
-    .lead{font-size:18px;line-height:1.625;color:var(--muted);max-width:560px;margin:0 0 28px}
-    .points{list-style:none;padding:0;margin:0;display:grid;gap:16px;max-width:520px}
-    .points li{display:flex;gap:14px;color:#475569;font-size:15px;line-height:1.7}
-    .points .ic{width:30px;height:30px;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:500;font-size:13px}
-    .card{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:24px;padding:32px;backdrop-filter:blur(10px);box-shadow:0 12px 36px rgba(15,23,42,.05)}
-    .card h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:38px;line-height:1;margin:0 0 8px;letter-spacing:-0.02em}
-    .card .sub{color:var(--muted);font-size:15px;margin:0 0 22px;line-height:1.7}
-    label{display:block;font-size:13px;font-weight:500;color:#334155;margin:0 0 8px}
-    .field{margin-bottom:16px}
-    input[type="email"],input[type="password"],input[type="text"]{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #d8dde5;font:inherit;font-size:15px;color:var(--ink);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
-    input:focus{border-color:#94a3b8;box-shadow:0 0 0 4px rgba(15,23,42,.04)}
-    .msg{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.6}
-    .msg.err{display:block;background:#fdf4f4;color:#b04a4a;border:1px solid #f2dcdc}
-    .msg.ok{display:block;background:#f2f8f5;color:#2a6e57;border:1px solid #dcebe4}
-    .alt{margin-top:18px;font-size:14px;color:#64748b;text-align:center}
-    .alt a{color:var(--ink);text-decoration:none;font-weight:500}
-    .captcha-wrap{margin:14px 0 18px}
-    .captcha-row{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-    .captcha-box{width:240px;height:78px;border:1px solid #d8dde5;border-radius:14px;overflow:hidden;background:#f7f9fa;display:flex;align-items:center;justify-content:center}
-    .captcha-box svg{display:block;width:100%;height:100%}
-    .ref-note{display:none;margin-bottom:16px;padding:12px 14px;background:#f4f8f7;border:1px solid #dce8e5;border-radius:12px;font-size:14px;color:#3f625d;line-height:1.6}
-    .ref-note.show{display:block}
-    .small{font-size:12px;color:#64748b;margin-top:14px;line-height:1.7}
-    .small a{color:var(--ink)}
-    footer{margin-top:30px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#64748b;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    footer a{color:#475569;text-decoration:none;margin-left:14px}
-    .fade-rise{opacity:0;transform:translateY(24px);animation:fadeRise .8s ease-out forwards}
-    .d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
-    @keyframes fadeRise{to{opacity:1;transform:translateY(0)}}
-    @media(max-width:980px){.layout{grid-template-columns:1fr}.nav{grid-template-columns:1fr;gap:16px}.nav-links{display:none}h1{font-size:56px}}
-    @media(max-width:640px){.wrap{padding:0 20px 56px}h1{font-size:48px;letter-spacing:-1.4px}.card{padding:24px}}
+    :root { --ink:#0f172a; --muted:hsl(215,25%,32%); --basis:hsl(201,100%,13%); --line:#e4e7ec; --paper:#fbfbfa; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin:0; font-family:'Inter',system-ui,sans-serif; color:var(--ink); background:var(--basis); min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+    .bg-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; opacity:0.88; pointer-events:none; }
+    .bg-scrim { position:fixed; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.68) 45%, rgba(251,251,250,0.92) 100%), rgba(15,23,42,0.08); }
+    .wrap { position:relative; z-index:2; max-width:1280px; margin:0 auto; padding:0 32px 64px; min-height:100vh; display:flex; flex-direction:column; }
+
+    .site-nav { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:24px; padding:24px 0; }
+    .brand { justify-self:start; display:inline-flex; align-items:flex-start; text-decoration:none; color:var(--ink); font-family:'Instrument Serif',serif; font-size:30px; line-height:1; letter-spacing:-0.02em; white-space:nowrap; }
+    .brand sup { font-family:'Inter',sans-serif; font-size:11px; font-weight:500; margin-left:3px; margin-top:2px; opacity:0.72; }
+    .nav-center { display:flex; gap:40px; justify-content:center; align-items:center; }
+    .nav-center a { font-size:14px; font-weight:500; color:var(--ink); text-decoration:none; opacity:0.85; transition:opacity .2s; }
+    .nav-center a:hover { opacity:1; }
+    .nav-right { justify-self:end; }
+
+    .pill { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:9999px; background:#000; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:14px; font-weight:500; padding:10px 24px; border:1px solid #000; cursor:pointer; transition:transform 200ms ease-in-out, opacity 200ms ease; white-space:nowrap; }
+    .pill:hover { transform:scale(1.03); }
+    .pill:disabled { opacity:.65; cursor:wait; transform:none; }
+    .pill.ghost { background:rgba(255,255,255,0.75); color:var(--ink); border-color:rgba(15,23,42,0.18); backdrop-filter:blur(8px); }
+    .pill.ghost:hover { background:#fff; }
+    .pill.full { width:100%; padding:16px 24px; font-size:15px; }
+    .pill.sm { padding:8px 16px; font-size:13px; }
+
+    .rainbow-spinner { width:24px; height:24px; border-radius:50%; background:conic-gradient(from 0deg,#ef4444,#f97316,#eab308,#22c55e,#06b6d4,#3b82f6,#8b5cf6,#ec4899,#ef4444); -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0); mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0); animation:wmlSpin .8s linear infinite; display:inline-block; vertical-align:middle; }
+    .rainbow-spinner.sm { width:15px; height:15px; -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 0); mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 0); }
+    @keyframes wmlSpin { to { transform:rotate(360deg); } }
+
+    .layout { flex:1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,480px); gap:48px; align-items:center; padding:24px 0 36px; }
+    .eyebrow { font-size:12px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin:0 0 16px; }
+    h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:80px; line-height:0.95; letter-spacing:-2.46px; margin:0 0 22px; color:var(--ink); }
+    h1 em { font-style:normal; color:var(--basis); border-bottom:2px solid rgba(15,23,42,0.22); padding-bottom:2px; }
+    .lead { font-size:18px; line-height:1.625; color:var(--muted); max-width:540px; margin:0 0 28px; }
+    .points { list-style:none; padding:0; margin:0; display:grid; gap:14px; max-width:500px; }
+    .points li { display:flex; gap:14px; align-items:center; color:#334155; font-size:14.5px; }
+    .points .ic { width:28px; height:28px; background:rgba(255,255,255,0.8); border:1px solid var(--line); color:var(--ink); border-radius:9999px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:12px; font-weight:500; }
+
+    .card { background:rgba(255,255,255,0.88); border:1px solid var(--line); border-radius:24px; padding:32px; backdrop-filter:blur(14px); box-shadow:0 20px 56px rgba(15,23,42,0.08); }
+    .card h2 { font-family:'Instrument Serif',serif; font-weight:400; font-size:40px; line-height:1; letter-spacing:-0.02em; margin:0 0 6px; }
+    .card .sub { color:var(--muted); font-size:14.5px; margin:0 0 20px; }
+    label { display:block; font-size:13px; font-weight:500; color:#334155; margin:0 0 7px; }
+    .field { margin-bottom:15px; }
+    input[type="email"], input[type="password"], input[type="text"] { width:100%; padding:13px 15px; border-radius:13px; border:1px solid #d5dae2; font:inherit; font-size:15px; color:var(--ink); background:#fff; outline:none; transition:border-color .2s, box-shadow .2s; }
+    input:focus { border-color:var(--ink); box-shadow:0 0 0 3px rgba(15,23,42,0.06); }
+    .pw-wrap { position:relative; }
+    .pw-wrap input { padding-right:64px; }
+    .pw-toggle { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; font-family:'Inter',sans-serif; font-size:12px; font-weight:500; color:#475569; cursor:pointer; padding:6px 8px; border-radius:8px; }
+    .pw-toggle:hover { background:#f1f5f9; color:var(--ink); }
+    .strength-bar { height:4px; border-radius:99px; background:#e2e8f0; overflow:hidden; margin-top:7px; }
+    .strength-bar span { display:block; height:100%; width:0%; transition:width .25s ease, background .25s ease; }
+
+    .ref-note { display:none; margin-bottom:16px; padding:11px 14px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; font-size:13.5px; color:#15803d; }
+    .ref-note.show { display:block; }
+
+    .captcha-row { display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
+    .captcha-box { width:240px; height:78px; border:1px solid #d5dae2; border-radius:12px; overflow:hidden; background:#f8fafc; display:flex; align-items:center; justify-content:center; }
+    .captcha-box svg { display:block; width:100%; height:100%; }
+
+    .msg { display:none; margin-top:14px; padding:11px 14px; border-radius:12px; font-size:13.5px; line-height:1.5; }
+    .msg.err { display:block; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; }
+    .msg.ok { display:block; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; }
+    .small { font-size:12px; color:#64748b; margin-top:12px; line-height:1.6; text-align:center; }
+    .small a { color:var(--ink); }
+    .alt { margin-top:14px; font-size:14px; color:#64748b; text-align:center; }
+    .alt a { color:var(--ink); text-decoration:none; font-weight:500; }
+
+    footer { padding-top:20px; border-top:1px solid rgba(15,23,42,0.1); font-size:13px; color:#475569; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    footer a { color:#334155; text-decoration:none; margin-left:16px; font-weight:500; }
+
+    .fade-rise { opacity:0; transform:translateY(24px); animation:fadeRise .8s ease-out forwards; }
+    .d1 { animation-delay:.2s; } .d2 { animation-delay:.4s; }
+    @keyframes fadeRise { to { opacity:1; transform:translateY(0); } }
+
+    @media(max-width:980px){ .layout{grid-template-columns:1fr;gap:28px;} .site-nav{grid-template-columns:1fr auto;} .nav-center{display:none;} h1{font-size:56px;letter-spacing:-1.6px;} }
+    @media(max-width:600px){ .wrap{padding:0 20px 48px;} h1{font-size:48px;letter-spacing:-1.4px;} .card{padding:24px;} }
   </style>
 </head>
 <body>
-  <div class="bg"></div>
+  <video class="bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    <source src="https://designerstephen.github.io/public-assets/videos/serene-art-hero.mp4" type="video/mp4">
+  </video>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
   <div class="wrap">
-    <nav class="nav fade-rise">
-      <a class="brand" href="https://whatsmylocation.xyz.ci/">what's my location<sup>®</sup></a>
-      <div class="nav-links">
+    <header class="site-nav">
+      <a class="brand" href="https://whatsmylocation.xyz.ci/">what's my location<sup>&reg;</sup></a>
+      <nav class="nav-center" aria-label="Primary">
         <a href="https://whatsmylocation.xyz.ci/">Home</a>
         <a href="https://docs.whatsmylocation.xyz.ci/">API Docs</a>
         <a href="https://status.whatsmylocation.xyz.ci/">Status</a>
-      </div>
-      <div class="nav-right"><a class="pill outline" href="/login" id="loginLinkTop">Log in</a></div>
-    </nav>
+        <a href="https://captcha.whatsmylocation.xyz.ci/">Captcha</a>
+      </nav>
+      <div class="nav-right"><a class="pill ghost" href="/login" id="loginLinkTop">Log in</a></div>
+    </header>
 
-    <div class="layout">
-      <div class="intro">
-        <p class="eyebrow fade-rise d1">Get started</p>
-        <h1 class="fade-rise d2">Create your <em>account.</em></h1>
-        <p class="lead fade-rise d3">Sign up to get private API keys, use the location API, and earn rewards when friends join with your referral link.</p>
-        <ul class="points fade-rise d4">
-          <li><span class="ic">1</span><span><strong>Private API keys</strong> — generate and revoke keys from your dashboard.</span></li>
-          <li><span class="ic">2</span><span><strong>Referrals</strong> — share your link and earn credits when someone signs up.</span></li>
-          <li><span class="ic">3</span><span><strong>Simple API</strong> — location and IP lookup with clean JSON responses.</span></li>
+    <main class="layout">
+      <div>
+        <p class="eyebrow fade-rise">Get Started</p>
+        <h1 class="fade-rise">Create your <em>account.</em></h1>
+        <p class="lead fade-rise d1">Start with 2,500 free credits, generate private API keys, and test live IP lookups right in your dashboard.</p>
+        <ul class="points fade-rise d2">
+          <li><span class="ic">1</span><span><strong>2,500 credits</strong> granted instantly upon signup.</span></li>
+          <li><span class="ic">2</span><span><strong>Private keys</strong> — create, rename, and revoke anytime.</span></li>
+          <li><span class="ic">3</span><span><strong>Referrals</strong> — you earn +2,500, your friend gets +1,000.</span></li>
         </ul>
       </div>
 
-      <div class="card fade-rise d3">
+      <section class="card fade-rise d1">
         <h2>Sign up</h2>
-        <p class="sub">Create your account in a minute.</p>
+        <p class="sub">Takes less than a minute.</p>
         <div class="ref-note" id="refNote"></div>
         <form id="signupForm" novalidate>
           <div class="field">
@@ -101,16 +128,20 @@
           </div>
           <div class="field">
             <label for="password">Password</label>
-            <input id="password" name="password" type="password" autocomplete="new-password" required placeholder="At least 8 characters">
+            <div class="pw-wrap">
+              <input id="password" name="password" type="password" autocomplete="new-password" required placeholder="At least 8 characters">
+              <button type="button" class="pw-toggle" id="pwToggle">Show</button>
+            </div>
+            <div class="strength-bar"><span id="pwBar"></span></div>
           </div>
           <input type="hidden" id="refCode" name="referral_code" value="">
-          <div class="captcha-wrap">
+          <div class="field">
             <label for="captchaAnswer">Security check</label>
             <div class="captcha-row">
-              <div id="captchaBox" class="captcha-box"><span style="color:#64748b;font-size:13px;">Loading...</span></div>
-              <button type="button" id="refreshCaptcha" class="pill outline sm">Refresh</button>
+              <div id="captchaBox" class="captcha-box"><span class="rainbow-spinner"></span></div>
+              <button type="button" id="refreshCaptcha" class="pill ghost sm">Refresh</button>
             </div>
-            <input id="captchaAnswer" name="captcha_answer" type="text" autocomplete="off" placeholder="Enter the code" required>
+            <input id="captchaAnswer" name="captcha_answer" type="text" autocomplete="off" placeholder="Type or paste the code" required>
             <input type="hidden" id="captchaId" name="captcha_id">
           </div>
           <button class="pill full" type="submit" id="submitBtn">Create account</button>
@@ -118,8 +149,8 @@
           <p class="small">By signing up, you agree to the <a href="https://terms.whatsmylocation.xyz.ci/">Terms</a> and <a href="https://privacy.whatsmylocation.xyz.ci/">Privacy Policy</a>.</p>
         </form>
         <p class="alt">Already have an account? <a href="/login" id="loginLink">Log in</a></p>
-      </div>
-    </div>
+      </section>
+    </main>
 
     <footer>
       <div>&copy; 2027 whatsmylocation.xyz.ci</div>
@@ -128,8 +159,9 @@
   </div>
 
   <script>
-    window.WML_API_BASE='https://whatsmylocation-api.try-use.workers.dev';
-    (function(){
+    window.WML_API_BASE = 'https://whatsmylocation-api.try-use.workers.dev';
+    (function () {
+      var API_BASE = window.WML_API_BASE;
       var form = document.getElementById('signupForm');
       var msg = document.getElementById('msg');
       var btn = document.getElementById('submitBtn');
@@ -139,44 +171,68 @@
         document.getElementById('refCode').value = ref;
         var note = document.getElementById('refNote');
         note.className = 'ref-note show';
-        note.textContent = 'Referral code applied: ' + ref + ' — you\'ll get a welcome bonus when you sign up.';
+        note.textContent = 'Referral applied (' + ref + ') — you will receive a +1,000 credit welcome bonus!';
         document.getElementById('loginLink').href = '/login?ref=' + encodeURIComponent(ref);
-        var ltop=document.getElementById('loginLinkTop'); if(ltop) ltop.href='/login?ref='+encodeURIComponent(ref);
+        document.getElementById('loginLinkTop').href = '/login?ref=' + encodeURIComponent(ref);
       }
+
+      var pwInput = document.getElementById('password');
+      var pwToggle = document.getElementById('pwToggle');
+      pwToggle.addEventListener('click', function () {
+        var show = pwInput.type === 'password';
+        pwInput.type = show ? 'text' : 'password';
+        pwToggle.textContent = show ? 'Hide' : 'Show';
+      });
+      pwInput.addEventListener('input', function () {
+        var v = this.value || '', score = 0;
+        if (v.length >= 8) score += 25;
+        if (v.length >= 12) score += 20;
+        if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score += 20;
+        if (/\d/.test(v)) score += 15;
+        if (/[^A-Za-z0-9]/.test(v)) score += 20;
+        var bar = document.getElementById('pwBar');
+        bar.style.width = score + '%';
+        bar.style.background = score < 45 ? '#ef4444' : score < 75 ? '#f59e0b' : '#16a34a';
+      });
 
       var existing = localStorage.getItem('wml_token');
       if (existing) {
-        fetch((window.WML_API_BASE||'') + '/api/v1/auth/me', { headers: { 'Authorization': 'Bearer ' + existing } })
-          .then(function(r){ return r.json(); })
-          .then(function(d){ if (d && d.success) { window.location.replace('https://dash.whatsmylocation.xyz.ci/#token=' + encodeURIComponent(existing)); } })
-          .catch(function(){});
+        fetch(API_BASE + '/api/v1/auth/me', { headers: { Authorization: 'Bearer ' + existing } })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { if (d && d.success) window.location.replace('https://dash.whatsmylocation.xyz.ci/#token=' + encodeURIComponent(existing)); })
+          .catch(function () {});
       }
 
       function showMsg(text, ok) { msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.textContent = text; }
-      function makeCaptcha(){
-        var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', text='';
-        for(var i=0;i<6;i++) text+=chars[Math.floor(Math.random()*chars.length)];
-        var w=240,h=78,out='',lines='',dots='',bars='';
-        for(var i=0;i<text.length;i++){var x=24+i*32+(Math.random()*8-4),y=44+(Math.random()*10-5),rot=(Math.random()*42-21).toFixed(1);var size=(30+Math.random()*8).toFixed(1);var colors=['#0f172a','#334155','#475569','#1e293b','#0f766e'];out+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" fill="'+colors[i%colors.length]+'" font-size="'+size+'" font-family="Georgia,serif" font-weight="700" transform="rotate('+rot+' '+x.toFixed(1)+' '+y.toFixed(1)+')">'+text[i]+'</text>';}
-        for(var i=0;i<9;i++){lines+='<path d="M '+(Math.random()*w).toFixed(1)+' '+(Math.random()*h).toFixed(1)+' Q '+(Math.random()*w).toFixed(1)+' '+(Math.random()*h).toFixed(1)+' '+(Math.random()*w).toFixed(1)+' '+(Math.random()*h).toFixed(1)+'" stroke="#cbd5e1" stroke-width="'+(1+Math.random()*1.5).toFixed(1)+'" fill="none"/>';} 
-        for(var i=0;i<70;i++){dots+='<circle cx="'+(Math.random()*w).toFixed(1)+'" cy="'+(Math.random()*h).toFixed(1)+'" r="'+(0.6+Math.random()*1.8).toFixed(1)+'" fill="#d7dde5" opacity="0.6"/>';}
-        for(var i=0;i<3;i++){bars+='<rect x="'+(Math.random()*w).toFixed(1)+'" y="'+(Math.random()*h).toFixed(1)+'" width="'+(30+Math.random()*90).toFixed(1)+'" height="'+(1+Math.random()*2).toFixed(1)+'" fill="#cbd5e1" opacity="0.45"/>';} 
-        return {id:'local', answer:text, svg:'<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="100%" height="100%" rx="10" fill="#f8fafc"/>'+dots+bars+lines+'<g>'+out+'</g></svg>'};
+
+      function makeCaptcha() {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', text = '';
+        for (var i = 0; i < 6; i++) text += chars[Math.floor(Math.random() * chars.length)];
+        var w = 240, h = 78, out = '', lines = '', dots = '';
+        var colors = ['#0f172a', '#1e293b', '#334155', '#0c4a6e'];
+        for (var j = 0; j < text.length; j++) {
+          var x = 22 + j * 33 + (Math.random() * 8 - 4), y = 46 + (Math.random() * 10 - 5), rot = (Math.random() * 38 - 19).toFixed(1);
+          out += '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" fill="' + colors[j % colors.length] + '" font-size="' + (30 + Math.random() * 8).toFixed(1) + '" font-family="Georgia,serif" font-weight="700" transform="rotate(' + rot + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">' + text[j] + '</text>';
+        }
+        for (var k = 0; k < 8; k++) lines += '<path d="M ' + (Math.random() * w).toFixed(1) + ' ' + (Math.random() * h).toFixed(1) + ' Q ' + (Math.random() * w).toFixed(1) + ' ' + (Math.random() * h).toFixed(1) + ' ' + (Math.random() * w).toFixed(1) + ' ' + (Math.random() * h).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.3" fill="none"/>';
+        for (var m = 0; m < 60; m++) dots += '<circle cx="' + (Math.random() * w).toFixed(1) + '" cy="' + (Math.random() * h).toFixed(1) + '" r="1.2" fill="#cbd5e1" opacity="0.6"/>';
+        return { id: 'local', answer: text, svg: '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"><rect width="100%" height="100%" rx="12" fill="#f8fafc"/>' + dots + lines + out + '</svg>' };
       }
+
       var currentCaptcha = null;
       function loadCaptcha() {
         var box = document.getElementById('captchaBox');
-        box.innerHTML = '<span style="color:#64748b;font-size:13px;">Loading...</span>';
-        fetch((window.WML_API_BASE||'') + '/api/v1/captcha/challenge', { cache: 'no-store' })
-          .then(function(r){ return r.json(); })
-          .then(function(d){
+        box.innerHTML = '<span class="rainbow-spinner"></span>';
+        fetch(API_BASE + '/api/v1/captcha/challenge', { cache: 'no-store' })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
             if (d && d.success && d.captcha) {
               currentCaptcha = { id: d.captcha.id, answer: null, server: true };
               document.getElementById('captchaId').value = d.captcha.id;
               box.innerHTML = d.captcha.svg;
-            } else { throw new Error('no'); }
+            } else throw new Error('no');
           })
-          .catch(function(){
+          .catch(function () {
             currentCaptcha = makeCaptcha();
             document.getElementById('captchaId').value = currentCaptcha.id;
             box.innerHTML = currentCaptcha.svg;
@@ -185,46 +241,44 @@
       document.getElementById('refreshCaptcha').addEventListener('click', loadCaptcha);
       loadCaptcha();
 
-      form.addEventListener('submit', function(e){
+      form.addEventListener('submit', function (e) {
         e.preventDefault();
         msg.className = 'msg'; msg.textContent = '';
         var email = document.getElementById('email').value.trim();
-        var password = document.getElementById('password').value;
+        var password = pwInput.value;
         var captchaId = document.getElementById('captchaId').value;
         var captchaAnswer = document.getElementById('captchaAnswer').value.trim();
         if (!email || !password) { showMsg('Please enter your email and password.'); return; }
         if (password.length < 8) { showMsg('Password must be at least 8 characters.'); return; }
         if (!captchaId || !captchaAnswer) { showMsg('Please complete the security check.'); return; }
-        if (currentCaptcha && currentCaptcha.id === 'local') {
-          if (captchaAnswer.toUpperCase() !== String(currentCaptcha.answer).toUpperCase()) {
-            showMsg('Captcha was incorrect. Please try again.');
-            document.getElementById('captchaAnswer').value='';
-            loadCaptcha();
-            return;
-          }
+        if (currentCaptcha && currentCaptcha.id === 'local' && captchaAnswer.toUpperCase() !== String(currentCaptcha.answer).toUpperCase()) {
+          showMsg('Captcha was incorrect. Please try again.');
+          document.getElementById('captchaAnswer').value = '';
+          loadCaptcha();
+          return;
         }
-        btn.disabled = true; btn.textContent = 'Creating account...';
-        fetch((window.WML_API_BASE||'') + '/api/v1/auth/signup', {
+        btn.disabled = true; btn.innerHTML = '<span class="rainbow-spinner sm"></span> Creating account';
+        fetch(API_BASE + '/api/v1/auth/signup', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: email, password: password, referral_code: document.getElementById('refCode').value, captcha_id: captchaId, captcha_answer: captchaAnswer })
         })
-        .then(function(r){ return r.json().then(function(d){ return {status:r.status, data:d}; }); })
-        .then(function(res){
-          if (res.data && res.data.success && res.data.token) {
-            localStorage.setItem('wml_token', res.data.token);
-            localStorage.setItem('wml_user', JSON.stringify(res.data.user || {}));
-            document.cookie='wml_logged_in=1; path=/; domain=.whatsmylocation.xyz.ci; max-age=2592000; SameSite=Lax; Secure';
-            showMsg('Account created. Redirecting...', true);
-            window.location.href = 'https://dash.whatsmylocation.xyz.ci/#token=' + encodeURIComponent(res.data.token);
-            return;
-          }
-          showMsg((res.data && res.data.error && res.data.error.message) || 'Sign up failed.');
-          document.getElementById('captchaAnswer').value = '';
-          loadCaptcha();
-        })
-        .catch(function(err){ showMsg('Could not reach the account service. Please try again.'); })
-        .finally(function(){ btn.disabled = false; btn.textContent = 'Create account'; });
+          .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+          .then(function (res) {
+            if (res.data && res.data.success && res.data.token) {
+              localStorage.setItem('wml_token', res.data.token);
+              localStorage.setItem('wml_user', JSON.stringify(res.data.user || {}));
+              document.cookie = 'wml_logged_in=1; path=/; domain=.whatsmylocation.xyz.ci; max-age=2592000; SameSite=Lax; Secure';
+              showMsg('Account created. Redirecting to dashboard...', true);
+              window.location.href = 'https://dash.whatsmylocation.xyz.ci/#token=' + encodeURIComponent(res.data.token);
+              return;
+            }
+            showMsg((res.data && res.data.error && res.data.error.message) || 'Sign up failed.');
+            document.getElementById('captchaAnswer').value = '';
+            loadCaptcha();
+          })
+          .catch(function () { showMsg('Could not reach the account service. Please try again.'); })
+          .finally(function () { btn.disabled = false; btn.textContent = 'Create account'; });
       });
     })();
   </script>
