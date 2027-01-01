@@ -8,8 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <script>window.mtcaptchaConfig = { sitekey: "MTPublic-F9SShkLYt", lang: "en" };</script>
-  <script src="https://service.mtcaptcha.com/mtcv1/client/"></script>
+
   <style>
     :root{--ink:#132a2e;--muted:#5f7478;--paper:#f6f8f7;--line:#e3e9e8;--teal:#0f766e;--teal-dark:#0b5f59;}
     *{box-sizing:border-box} body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);min-height:100vh;-webkit-font-smoothing:antialiased}
@@ -79,7 +78,13 @@
             <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
           </div>
           <div class="captcha-wrap">
-            <div class="mtcaptcha"></div>
+            <label for="captchaAnswer">Captcha</label>
+            <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+              <div id="captchaBox" style="width:220px;height:72px;border:1px solid #d5e2e0;border-radius:10px;overflow:hidden;background:#f7fafa;display:flex;align-items:center;justify-content:center;"></div>
+              <button type="button" id="refreshCaptcha" class="btn secondary" style="width:auto;padding:10px 14px;">Refresh</button>
+            </div>
+            <input id="captchaAnswer" name="captcha_answer" type="text" autocomplete="off" placeholder="Enter the code" required>
+            <input type="hidden" id="captchaId" name="captcha_id">
           </div>
           <button class="btn" type="submit" id="submitBtn">Log in</button>
           <div class="msg" id="msg"></div>
@@ -112,26 +117,38 @@
       }
 
       function showMsg(text, ok) { msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.textContent = text; }
-      function getCaptchaToken() {
-        var el = document.querySelector('input[name="mtcaptcha-verifiedtoken"]');
-        if (el && el.value) return el.value;
-        if (window.mtcaptcha && typeof window.mtcaptcha.getVerifiedToken === 'function') return window.mtcaptcha.getVerifiedToken() || '';
-        return '';
+      function loadCaptcha() {
+        var box = document.getElementById('captchaBox');
+        box.innerHTML = '<span style="color:#7a8e90;font-size:0.82rem;">Loading...</span>';
+        fetch('/api/v1/captcha/challenge', { cache: 'no-store' })
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            if (d && d.success && d.captcha) {
+              document.getElementById('captchaId').value = d.captcha.id;
+              box.innerHTML = d.captcha.svg;
+            } else {
+              box.innerHTML = '<span style="color:#a94444;font-size:0.82rem;">Could not load captcha</span>';
+            }
+          })
+          .catch(function(){ box.innerHTML = '<span style="color:#a94444;font-size:0.82rem;">Could not load captcha</span>'; });
       }
+      document.getElementById('refreshCaptcha').addEventListener('click', loadCaptcha);
+      loadCaptcha();
 
       form.addEventListener('submit', function(e){
         e.preventDefault();
         msg.className = 'msg'; msg.textContent = '';
         var email = document.getElementById('email').value.trim();
         var password = document.getElementById('password').value;
-        var token = getCaptchaToken();
+        var captchaId = document.getElementById('captchaId').value;
+        var captchaAnswer = document.getElementById('captchaAnswer').value.trim();
         if (!email || !password) { showMsg('Please enter your email and password.'); return; }
-        if (!token) { showMsg('Please complete the captcha.'); return; }
+        if (!captchaId || !captchaAnswer) { showMsg('Please complete the captcha.'); return; }
         btn.disabled = true; btn.textContent = 'Logging in...';
         fetch('/api/v1/auth/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email, password: password, mtcaptcha_verifiedtoken: token })
+          body: JSON.stringify({ email: email, password: password, captcha_id: captchaId, captcha_answer: captchaAnswer })
         })
         .then(function(r){ return r.json().then(function(d){ return {status:r.status, data:d}; }); })
         .then(function(res){
@@ -143,7 +160,8 @@
             return;
           }
           showMsg((res.data && res.data.error && res.data.error.message) || 'Login failed.');
-          if (window.mtcaptcha && typeof window.mtcaptcha.reset === 'function') window.mtcaptcha.reset();
+          document.getElementById('captchaAnswer').value = '';
+          loadCaptcha();
         })
         .catch(function(){ showMsg('Network error. Please try again.'); })
         .finally(function(){ btn.disabled = false; btn.textContent = 'Log in'; });
