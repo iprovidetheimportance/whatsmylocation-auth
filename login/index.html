@@ -114,7 +114,8 @@
       if (existing) {
         fetch((window.WML_API_BASE||'') + '/api/v1/auth/me', { headers: { 'Authorization': 'Bearer ' + existing } })
           .then(function(r){ return r.json(); })
-          .then(function(d){ if (d && d.success) window.location.href = 'https://dash.whatsmylocation.xyz.ci/#token=' + encodeURIComponent(res.data.token); });
+          .then(function(d){ if (d && d.success) { window.location.href = 'https://dash.whatsmylocation.xyz.ci/#token=' + encodeURIComponent(existing); } else { localStorage.removeItem('wml_token'); } })
+          .catch(function(){});
       }
 
       function showMsg(text, ok) { msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.textContent = text; }
