@@ -183,7 +183,7 @@
             localStorage.setItem('wml_token', res.data.token);
             localStorage.setItem('wml_user', JSON.stringify(res.data.user || {}));
             showMsg('Account created. Redirecting...', true);
-            window.location.href = '/dashboard';
+            window.location.href = 'https://dash.whatsmylocation.xyz.ci/#token=' + encodeURIComponent(res.data.token);
             return;
           }
           showMsg((res.data && res.data.error && res.data.error.message) || 'Sign up failed.');
