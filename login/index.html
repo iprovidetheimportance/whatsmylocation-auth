@@ -117,6 +117,16 @@
       }
 
       function showMsg(text, ok) { msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.textContent = text; }
+      function localCaptcha(){
+        var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', text='';
+        for(var i=0;i<6;i++) text+=chars[Math.floor(Math.random()*chars.length)];
+        var w=220,h=72,bg='#f3f8f7',charsSvg='',lines='',dots='';
+        for(var i=0;i<text.length;i++){var x=22+i*30+(Math.random()*6-3),y=42+(Math.random()*8-4),rot=(Math.random()*30-15).toFixed(1);var colors=['#0f766e','#1f5f6a','#355f52','#2a6a62','#4a6f63'];charsSvg+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" fill="'+colors[i%colors.length]+'" font-size="34" font-family="Georgia,serif" font-weight="700" transform="rotate('+rot+' '+x.toFixed(1)+' '+y.toFixed(1)+')">'+text[i]+'</text>';}
+        for(var i=0;i<5;i++){lines+='<line x1="'+(Math.random()*w).toFixed(1)+'" y1="'+(Math.random()*h).toFixed(1)+'" x2="'+(Math.random()*w).toFixed(1)+'" y2="'+(Math.random()*h).toFixed(1)+'" stroke="#b7d4cf" stroke-width="1.5"/>';}
+        for(var i=0;i<35;i++){dots+='<circle cx="'+(Math.random()*w).toFixed(1)+'" cy="'+(Math.random()*h).toFixed(1)+'" r="1.2" fill="#c7d9d6"/>';}
+        return {id:'local_'+Math.random().toString(36).slice(2), answer:text, svg:'<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="100%" height="100%" rx="10" fill="'+bg+'"/>'+dots+lines+charsSvg+'</svg>'};
+      }
+      var localCaptchaAnswer = null;
       function loadCaptcha() {
         var box = document.getElementById('captchaBox');
         box.innerHTML = '<span style="color:#7a8e90;font-size:0.82rem;">Loading...</span>';
@@ -124,15 +134,18 @@
           .then(function(r){ return r.json(); })
           .then(function(d){
             if (d && d.success && d.captcha) {
+              localCaptchaAnswer = null;
               document.getElementById('captchaId').value = d.captcha.id;
               box.innerHTML = d.captcha.svg;
-            } else {
-              box.innerHTML = '<span style="color:#a94444;font-size:0.82rem;">Could not load captcha</span>';
-            }
+            } else { throw new Error('no'); }
           })
-          .catch(function(){ box.innerHTML = '<span style="color:#a94444;font-size:0.82rem;">Could not load captcha</span>'; });
-      }
-      document.getElementById('refreshCaptcha').addEventListener('click', loadCaptcha);
+          .catch(function(){
+            var c = localCaptcha();
+            localCaptchaAnswer = c.answer;
+            document.getElementById('captchaId').value = c.id;
+            box.innerHTML = c.svg;
+          });
+      }      document.getElementById('refreshCaptcha').addEventListener('click', loadCaptcha);
       loadCaptcha();
 
       form.addEventListener('submit', function(e){
