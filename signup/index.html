@@ -189,7 +189,7 @@
           document.getElementById('captchaAnswer').value = '';
           loadCaptcha();
         })
-        .catch(function(){ showMsg('Captcha passed, but the account service is not connected on this static deployment. Deploy the Node server (server.js) to enable real accounts/API keys.'); })
+        .catch(function(){ showMsg('Could not reach the account service. Please try again.'); })
         .finally(function(){ btn.disabled = false; btn.textContent = 'Create account'; });
       });
     })();
