@@ -171,10 +171,12 @@
       if (token) { document.cookie='wml_logged_in=1; path=/; domain=.whatsmylocation.xyz.ci; max-age=2592000; SameSite=Lax'; }
       if (!token) { window.location.href = 'https://auth.whatsmylocation.xyz.ci/login'; return; }
 
+      var API_BASE = window.WML_API_BASE || 'https://whatsmylocation-api.try-use.workers.dev';
       function api(path, opts) {
         opts = opts || {};
         opts.headers = Object.assign({ 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }, opts.headers || {});
-        return fetch(path, opts).then(function(r){ return r.json().then(function(d){ return {status:r.status, data:d}; }); });
+        var url = (path.indexOf('http') === 0) ? path : (API_BASE + path);
+        return fetch(url, opts).then(function(r){ return r.json().then(function(d){ return {status:r.status, data:d}; }).catch(function(){ return {status:r.status, data:null}; }); }).catch(function(e){ return {status:0, data:null, error:e}; });
       }
       function showNotice(id, text, ok) { var el = document.getElementById(id); el.className = 'notice ' + (ok ? 'ok' : 'err'); el.textContent = text; }
       function clearNotice(id) { var el = document.getElementById(id); el.className = 'notice'; el.textContent = ''; }
