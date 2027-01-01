@@ -63,6 +63,9 @@
     .code-box pre{margin:0;font-family:ui-monospace,monospace;font-size:0.78rem;line-height:1.75;white-space:pre-wrap;word-break:break-word}
     footer{margin-top:26px;padding-top:18px;border-top:1px solid #dfe7e6;font-size:0.8rem;color:#708486;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     footer a{color:#527275;text-decoration:none;margin-left:12px}
+    .spinner{width:28px;height:28px;border-radius:50%;background:conic-gradient(#ff4d4d,#ffa64d,#ffe24d,#4dd97a,#4dd2ff,#7a6dff,#ff4dd2,#ff4d4d);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 0);animation:spin .8s linear infinite;display:inline-block;vertical-align:middle}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .loading-row{display:flex;align-items:center;gap:10px;color:#6f8587;font-size:0.88rem;padding:10px 0}
     @media(max-width:900px){.grid{grid-template-columns:1fr}}
   </style>
 </head>
@@ -71,7 +74,7 @@
     <div class="top">
       <a class="brand" href="https://whatsmylocation.xyz.ci/"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.7" fill="currentColor" stroke="none"/></svg></div>what's my <span>location</span></a>
       <div class="top-right">
-        <span class="user-chip" id="userEmail">Loading...</span>
+        <span class="user-chip" id="userEmail"><span class="spinner" style="width:18px;height:18px"></span></span>
         <button class="btn secondary small" id="logoutBtn" type="button">Log out</button>
       </div>
     </div>
@@ -105,7 +108,7 @@
         </div>
       </div>
       <div class="ref-box">
-        <input class="ref-input" id="refLink" type="text" readonly value="Loading...">
+        <input class="ref-input" id="refLink" type="text" readonly value="">
         <button class="btn secondary" id="copyRefBtn" type="button">Copy link</button>
       </div>
       <div class="notice" id="refMsg"></div>
@@ -137,7 +140,7 @@
       <div class="table-wrap">
         <table>
           <thead><tr><th>Name</th><th>Key prefix</th><th>Created</th><th>Last used</th><th>Status</th><th></th></tr></thead>
-          <tbody id="keysBody"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody>
+          <tbody id="keysBody"><tr><td colspan="6" class="empty"><div class="loading-row"><span class="spinner"></span><span>Loading...</span></div></td></tr></tbody>
         </table>
       </div>
 
@@ -156,8 +159,17 @@
   <script>
     window.WML_API_BASE = 'https://whatsmylocation-api.try-use.workers.dev';
     (function(){
+      // accept token from URL hash (cross-subdomain login handoff)
+      if (location.hash && location.hash.indexOf('token=') !== -1) {
+        try {
+          var hp = new URLSearchParams(location.hash.slice(1));
+          var t = hp.get('token');
+          if (t) { localStorage.setItem('wml_token', t); document.cookie='wml_logged_in=1; path=/; domain=.whatsmylocation.xyz.ci; max-age=2592000; SameSite=Lax'; history.replaceState(null,'',location.pathname + location.search); }
+        } catch(e) {}
+      }
       var token = localStorage.getItem('wml_token');
-      if (!token) { window.location.href = '/login'; return; }
+      if (token) { document.cookie='wml_logged_in=1; path=/; domain=.whatsmylocation.xyz.ci; max-age=2592000; SameSite=Lax'; }
+      if (!token) { window.location.href = 'https://auth.whatsmylocation.xyz.ci/login'; return; }
 
       function api(path, opts) {
         opts = opts || {};
@@ -171,7 +183,7 @@
 
       function loadMe() {
         return api('/api/v1/auth/me').then(function(res){
-          if (!res.data || !res.data.success) { localStorage.removeItem('wml_token'); window.location.href = '/login'; return; }
+          if (!res.data || !res.data.success) { localStorage.removeItem('wml_token'); window.location.href = 'https://auth.whatsmylocation.xyz.ci/login'; return; }
           var u = res.data.user;
           document.getElementById('userEmail').textContent = u.email;
           document.getElementById('statCredits').textContent = u.credits || 0;
@@ -255,7 +267,8 @@
         api('/api/v1/auth/logout', { method:'POST' }).finally(function(){
           localStorage.removeItem('wml_token');
           localStorage.removeItem('wml_user');
-          window.location.href = '/login';
+          document.cookie='wml_logged_in=; path=/; domain=.whatsmylocation.xyz.ci; max-age=0; SameSite=Lax';
+          window.location.href = 'https://auth.whatsmylocation.xyz.ci/login';
         });
       });
 
