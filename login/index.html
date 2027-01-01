@@ -114,7 +114,7 @@
       if (existing) {
         fetch((window.WML_API_BASE||'') + '/api/v1/auth/me', { headers: { 'Authorization': 'Bearer ' + existing } })
           .then(function(r){ return r.json(); })
-          .then(function(d){ if (d && d.success) window.location.href = '/dashboard'; });
+          .then(function(d){ if (d && d.success) window.location.href = 'https://dash.whatsmylocation.xyz.ci/#token=' + encodeURIComponent(res.data.token); });
       }
 
       function showMsg(text, ok) { msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.textContent = text; }
@@ -177,7 +177,7 @@
             localStorage.setItem('wml_token', res.data.token);
             localStorage.setItem('wml_user', JSON.stringify(res.data.user || {}));
             showMsg('Logged in. Redirecting...', true);
-            window.location.href = '/dashboard';
+            window.location.href = 'https://dash.whatsmylocation.xyz.ci/#token=' + encodeURIComponent(res.data.token);
             return;
           }
           showMsg((res.data && res.data.error && res.data.error.message) || 'Login failed.');
