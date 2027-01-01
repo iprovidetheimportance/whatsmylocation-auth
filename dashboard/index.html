@@ -154,6 +154,7 @@
   </div>
 
   <script>
+    window.WML_API_BASE = 'https://whatsmylocation-api.try-use.workers.dev';
     (function(){
       var token = localStorage.getItem('wml_token');
       if (!token) { window.location.href = '/login'; return; }
