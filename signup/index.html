@@ -240,7 +240,7 @@
       if (existing) {
         fetch(API_BASE + '/api/v1/auth/me', { headers: { Authorization: 'Bearer ' + existing } })
           .then(function (r) { return r.json(); })
-          .then(function (d) { if (d && d.success) window.location.replace('https://dash.whatsmylocation.xyz.ci/#token=' + encodeURIComponent(existing)); })
+          .then(function (d) { if (d && d.success) window.location.replace(nextDest + '#token=' + encodeURIComponent(existing)); })
           .catch(function () {});
       }
 
@@ -311,7 +311,7 @@
               localStorage.setItem('wml_user', JSON.stringify(res.data.user || {}));
               document.cookie = 'wml_logged_in=1; path=/; domain=.whatsmylocation.xyz.ci; max-age=2592000; SameSite=Lax; Secure';
               showMsg('Account created. Redirecting to dashboard...', true);
-              window.location.href = 'https://dash.whatsmylocation.xyz.ci/#token=' + encodeURIComponent(res.data.token);
+              window.location.href = nextDest + '#token=' + encodeURIComponent(res.data.token);
               return;
             }
             showMsg((res.data && res.data.error && res.data.error.message) || 'Sign up failed.');
