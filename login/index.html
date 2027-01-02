@@ -226,6 +226,7 @@
             <div class="captcha-row">
               <div id="captchaBox" class="captcha-box"><span class="rainbow-spinner"></span></div>
               <button type="button" id="refreshCaptcha" class="pill ghost sm">Refresh</button>
+            <span id="captchaCountdown" style="font-size:12px;color:#64748b;min-width:72px;">5:00</span>
             </div>
             <input id="captchaAnswer" name="captcha_answer" type="text" autocomplete="off" placeholder="Type or paste the code" required>
             <input type="hidden" id="captchaId" name="captcha_id">
@@ -302,6 +303,19 @@
       }
 
       var currentCaptcha = null;
+    var captchaTimer = null;
+    function startCaptchaCountdown(expiresAt){
+      clearInterval(captchaTimer);
+      var end = expiresAt ? new Date(expiresAt).getTime() : (Date.now() + 300000);
+      function tick(){
+        var left = Math.max(0, Math.floor((end - Date.now())/1000));
+        var m = Math.floor(left/60), sec = left%60;
+        var elc = document.getElementById('captchaCountdown');
+        if(elc) elc.textContent = m + ':' + String(sec).padStart(2,'0');
+        if(left <= 0){ clearInterval(captchaTimer); var elc2=document.getElementById('captchaCountdown'); if(elc2) elc2.textContent='Expired'; }
+      }
+      tick(); captchaTimer = setInterval(tick, 1000);
+    }
       function loadCaptcha() {
         var box = document.getElementById('captchaBox');
         box.innerHTML = '<span class="rainbow-spinner"></span>';
@@ -312,12 +326,14 @@
               currentCaptcha = { id: d.captcha.id, answer: null, server: true };
               document.getElementById('captchaId').value = d.captcha.id;
               box.innerHTML = d.captcha.svg;
+              startCaptchaCountdown(d.captcha.expires_at);
             } else throw new Error('no');
           })
           .catch(function () {
             currentCaptcha = makeCaptcha();
             document.getElementById('captchaId').value = currentCaptcha.id;
             box.innerHTML = currentCaptcha.svg;
+            startCaptchaCountdown(new Date(Date.now() + 300000).toISOString());
           });
       }
       document.getElementById('refreshCaptcha').addEventListener('click', loadCaptcha);
