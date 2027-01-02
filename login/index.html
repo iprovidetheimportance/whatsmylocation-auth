@@ -252,7 +252,8 @@
       var btn = document.getElementById('submitBtn');
       var params = new URLSearchParams(window.location.search);
       var ref = params.get('ref');
-      var nextDest = params.get('next') === 'partner' ? 'https://partner.whatsmylocation.xyz.ci/' : 'https://dash.whatsmylocation.xyz.ci/';
+      var nx = params.get('next');
+      var nextDest = nx === 'partner' ? 'https://partner.whatsmylocation.xyz.ci/' : (nx === 'freedomaim' ? 'https://freedomaim.whatsmylocation.xyz.ci/' : 'https://dash.whatsmylocation.xyz.ci/');
       if (ref) {
         document.getElementById('signupLink').href = '/signup?ref=' + encodeURIComponent(ref);
         document.getElementById('signupLinkTop').href = '/signup?ref=' + encodeURIComponent(ref);
@@ -438,8 +439,8 @@
   sync();
   btn.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark';
-    if(d){document.documentElement.removeAttribute('data-theme');localStorage.setItem('wml_theme','light');}
-    else{document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('wml_theme','dark');}
+    if(d){document.documentElement.removeAttribute('data-theme');localStorage.setItem('wml_theme','light');document.dispatchEvent(new Event('themechange'));}
+    else{document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('wml_theme','dark');document.dispatchEvent(new Event('themechange'));}
     sync();
   });
 })();</script>
