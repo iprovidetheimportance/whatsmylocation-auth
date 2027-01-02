@@ -200,6 +200,7 @@
       var btn = document.getElementById('submitBtn');
       var params = new URLSearchParams(window.location.search);
       var ref = params.get('ref');
+      var nextDest = params.get('next') === 'partner' ? 'https://partner.whatsmylocation.xyz.ci/' : 'https://dash.whatsmylocation.xyz.ci/';
       if (ref) {
         document.getElementById('signupLink').href = '/signup?ref=' + encodeURIComponent(ref);
         document.getElementById('signupLinkTop').href = '/signup?ref=' + encodeURIComponent(ref);
@@ -224,7 +225,7 @@
           .then(function (d) {
             if (d && d.success) {
               document.cookie = 'wml_logged_in=1; path=/; domain=.whatsmylocation.xyz.ci; max-age=2592000; SameSite=Lax; Secure';
-              window.location.replace('https://dash.whatsmylocation.xyz.ci/#token=' + encodeURIComponent(existing));
+              window.location.replace(nextDest + '#token=' + encodeURIComponent(existing));
             } else { localStorage.removeItem('wml_token'); }
           })
           .catch(function () {});
@@ -296,7 +297,7 @@
               localStorage.setItem('wml_user', JSON.stringify(res.data.user || {}));
               document.cookie = 'wml_logged_in=1; path=/; domain=.whatsmylocation.xyz.ci; max-age=2592000; SameSite=Lax; Secure';
               showMsg('Logged in. Redirecting to dashboard...', true);
-              window.location.href = 'https://dash.whatsmylocation.xyz.ci/#token=' + encodeURIComponent(res.data.token);
+              window.location.href = nextDest + '#token=' + encodeURIComponent(res.data.token);
               return;
             }
             showMsg((res.data && res.data.error && res.data.error.message) || 'Login failed.');
