@@ -219,7 +219,7 @@
         }
         for (var k = 0; k < 8; k++) lines += '<path d="M ' + (Math.random() * w).toFixed(1) + ' ' + (Math.random() * h).toFixed(1) + ' Q ' + (Math.random() * w).toFixed(1) + ' ' + (Math.random() * h).toFixed(1) + ' ' + (Math.random() * w).toFixed(1) + ' ' + (Math.random() * h).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.3" fill="none"/>';
         for (var m = 0; m < 60; m++) dots += '<circle cx="' + (Math.random() * w).toFixed(1) + '" cy="' + (Math.random() * h).toFixed(1) + '" r="1.2" fill="#cbd5e1" opacity="0.6"/>';
-        return { id: 'local', answer: text, svg: '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"><rect width="100%" height="100%" rx="12" fill="#f8fafc"/>' + dots + lines + out + '</svg>' };
+        return { id: 'local', answer: text, svg: '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"><style>.wc{animation:wcb 3s ease-in-out infinite}@keyframes wcb{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}</style><rect width="100%" height="100%" rx="12" fill="#f8fafc"/>' + dots + lines + '<g class="wc">' + out + '</g></svg>' };
       }
 
       var currentCaptcha = null;
